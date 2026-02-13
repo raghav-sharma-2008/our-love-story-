@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💗</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:cursive;
+  background:#ffc0cb;
+  color:white;
+  text-align:center;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:14px;
+  animation:float 6s linear infinite;
+  opacity:0.8;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Sections */
+.section{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:400px;
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:15px;
+}
+.yes{background:#ff1493;color:white;}
+.no{background:#555;color:white;position:relative;}
+
+/* Envelope */
+.envelope{
+  width:220px;
+  height:130px;
+  background:white;
+  border-radius:8px;
+  margin:20px auto;
+  position:relative;
+  cursor:pointer;
+}
+.envelope::after{
+  content:"❤️";
+  font-size:30px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* Watermark */
+#watermark{
+  position:absolute;
+  top:20px;
+  width:100%;
+  text-align:center;
+  font-size:20px;
+  opacity:0.7;
+  display:none;
+}
+
+/* Slideshow */
+#memorySection{
+  display:none;
+  position:absolute;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+#slideImage{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:zoom 8s infinite alternate ease-in-out;
+  transition:opacity 0.5s;
+}
+@keyframes zoom{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.12);}
+}
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+}
+.final-message{
+  position:absolute;
+  bottom:60px;
+  width:100%;
+  font-size:26px;
+  text-shadow:0 0 15px red;
+}
+.cursor{
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:0;}
+}
+#replayBtn{
+  display:none;
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  color:#ff1493;
+  font-weight:bold;
+}
+
+/* Fireworks */
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div id="watermark">My Rasmailai 💗</div>
+
+<!-- PASSWORD -->
+<div class="section" id="passwordSection">
+  <h2>Enter Our Special Date 💕</h2>
+  <input type="password" id="passwordInput">
+  <br>
+  <button onclick="checkPassword()">Unlock 💌</button>
+</div>
+
+<!-- VALENTINE QUESTION -->
+<div class="section" id="valentineSection" style="display:none;">
+  <h2>Will you be my Valentine forever? 💍💗</h2>
+  <button class="yes" onclick="startQuestions()">YES 💕</button>
+  <button class="no" id="valNo">NO 😝</button>
+</div>
+
+<!-- QUESTIONS -->
+<div class="section" id="questionSection" style="display:none;">
+  <div class="envelope" onclick="openQuestion()"></div>
+  <h3 id="questionText"></h3>
+  <button class="yes" onclick="answerYes()">YES 💕</button>
+  <button class="no" id="questionNo">NO 😜</button>
+</div>
+
+<!-- SLIDESHOW -->
+<section id="memorySection">
+  <img id="slideImage" src="images/1770923054100.jpg">
+  <div class="overlay"></div>
+  <div class="final-message">
+    <h1 id="finalText"></h1><span class="cursor">|</span>
+  </div>
+  <button id="replayBtn" onclick="location.reload()">Tap to Replay Our Story 💕</button>
+
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</section>
+
+<script>
+/* Floating Hearts */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="my wife 💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*10)+"px";
+  heart.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+function firework(){
+  for(let i=0;i<80;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height/2,2,0,Math.PI*2);
+    ctx.fillStyle="white";
+    ctx.fill();
+  }
+  setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),500);
+}
+
+/* Password */
+function checkPassword(){
+  if(document.getElementById("passwordInput").value==="02032025"){
+    document.getElementById("passwordSection").style.display="none";
+    document.getElementById("valentineSection").style.display="block";
+  } else {
+    alert("Wrong password baby 😝");
+  }
+}
+
+/* Moving NO */
+document.getElementById("valNo").addEventListener("mouseover",function(){
+  this.style.position="absolute";
+  this.style.left=Math.random()*60+"%";
+  this.style.top=Math.random()*60+"%";
+});
+
+/* Start Questions */
+function startQuestions(){
+  firework();
+  document.getElementById("valentineSection").style.display="none";
+  document.getElementById("questionSection").style.display="block";
+  document.getElementById("watermark").style.display="block";
+}
+
+const questions=[
+  "Do you like the way I make you feel special? 💖",
+  "Do you enjoy stealing my attention the way you do? 😏",
+  "Do you like it when I flirt with you? 😌💕",
+  "Do you smile a little extra when you see my name pop up? 📱💗",
+  "Do you secretly love when I get a little possessive? 😜",
+  "Would you slap me if I hug or kiss you in public? 😂",
+  "Will you be real with me your whole life? ❤️",
+  "Will you be a little possessive for me? 💕",
+  "Am I your favorite notification? 📲💖",
+  "Are you ready to face everything together forever? 💍✨"
+];
+
+let current=0;
+
+function openQuestion(){
+  document.getElementById("questionText").innerText=questions[current];
+}
+
+function answerYes(){
+  firework();
+  current++;
+  if(current<questions.length){
+    document.getElementById("questionText").innerText=questions[current];
+  } else {
+    document.getElementById("questionSection").style.display="none";
+    startSlideshow();
+  }
+}
+
+/* Dodge only first 5 */
+document.getElementById("questionNo").addEventListener("mouseover",function(){
+  if(current<5){
+    this.style.position="absolute";
+    this.style.left=Math.random()*60+"%";
+    this.style.top=Math.random()*60+"%";
+  }
+});
+
+/* Slideshow */
+const images=[
+  "images/1770923054100.jpg",
+  "images/1770923054103.jpg",
+  "images/1770923054107.jpg",
+  "images/1770923054111.jpg",
+  "images/1770923054114.jpg",
+  "images/1770923054117.jpg",
+  "images/1770923054120.jpg",
+  "images/1770923054126.jpg",
+  "images/1770923054133.jpg",
+  "images/1770923054148.jpg"
+];
+
+let slideIndex = 0;
+const slide = document.getElementById("slideImage");
+let slideshowInterval;
+
+function startSlideshow() {
+  document.getElementById("memorySection").style.display = "block";
+  slide.src = images[0];
+
+  slideshowInterval = setInterval(() => {
+    slideIndex = (slideIndex + 1) % images.length;
+    slide.style.opacity = 0;
+    setTimeout(() => {
+      slide.src = images[slideIndex];
+      slide.style.opacity = 1;
+    }, 500);
+  }, 5000);
+
+  setTimeout(() => {
+    clearInterval(slideshowInterval);
+    typeEffect();
+  }, images.length * 5000);
+}
+
+/* Typing Effect */
+const text="8 Years Together ❤️ I love you endlesslyy merii bachhii 💗";
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("finalText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,70);
+  } else {
+    document.getElementById("replayBtn").style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>
